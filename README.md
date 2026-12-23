@@ -1,0 +1,41 @@
+# rsg-police
+
+> **For FiveM for GTA V Enhanced only.** Not tested on a live server.
+
+A police job. Officers go on duty at a station, take a patrol vehicle, cuff and arrest players, write fines and send people to prison. When it is quiet, AI callouts keep a patrol busy: wanted people, stolen cars, armed gangs and drug deals.
+
+## For officers
+1. Go to the police station in **Mission Row** or **Paleto Bay** and choose **Go on duty**. Police has to be your working job (`/jobs`).
+2. Take a **vehicle** at the same place. A higher rank can choose from more vehicles.
+3. **Callouts** come while you sit in your patrol vehicle. Press **G** to accept, and follow the route.
+4. Suspects run, fight or give up. Aim at them, use the stun gun or wear them out. When they give up, put them in cuffs with **E**, lead them to your vehicle and bring them to a station.
+5. **Players**: aim at them with rsg-target (Left Alt) to cuff, lead, put in a vehicle or charge.
+6. **F6** opens the tablet: charges, earlier records, number plates and, for the chief, staff and prisoners.
+7. `/backup` shows your position to every officer on duty. Go off duty at the station, or anywhere with `/policeduty`.
+
+Crimes in the other RSG resources already alert everybody who works for the police.
+
+## Prison
+A player in cuffs can be sent to Bolingbroke from the booking point of a station. A panel shows the time left. Belongings are kept and given back on release. Leaving the server does not shorten the time: only time spent in the game counts.
+
+## Becoming an officer
+Nobody can sign up by themselves, because officers can fine and jail other players. Hire the first chief with `/setjob [id] police 2`. The chief hires, promotes and dismisses officers in the tablet. To let everybody join at a station, set `Config.OpenHiring = true`.
+
+## Install
+1. Requires oxmysql and rsg-core. rsg-core 2.15.1 adds the Discord channel. Add `ensure rsg-police` to server.cfg after rsg-core and rsg-inventory.
+2. The two tables are created on the first start. To do it yourself, import `sql/rsg-police.sql` and set `Config.AutoDatabase = false`.
+3. Used when they run: rsg-inventory 2.12.0 (stun gun in the police armory, belongings of prisoners), rsg-target, rsg-dealership (owners of number plates), rsg-fuel, rsg-economy, rsg-reputation 1.2.16 (history text), rsg-phone and rsg-anticheat.
+
+The item `weapon_stungun` (230 g) is added by itself when it is missing.
+
+Settings: `shared/config.lua`; places, suspects and cars: `shared/locations.lua`. Language: `setr rsg_locale "en"` (en, de, el, es, fr, ja, nl, pl, pt-br, ro).
+
+See DOCS.md for details.
+
+## Discord log
+Uses the shared webhook system of rsg-core, channel `police`. Set `set rsg_webhook_police "https://discord.com/api/webhooks/..."` (or the default `set rsg_webhook`) in server.cfg. Nothing is sent until a webhook is set.
+Logged: hiring, promotions and dismissals (`Config.LogHire`), going off duty (`Config.LogDuty`), players cuffed or leaving while cuffed (`Config.LogCuffs`), fines and prison (`Config.LogCharges`), early releases (`Config.LogRelease`) and, off by default, finished callouts (`Config.LogCallouts`).
+
+## Support
+- https://buymeacoffee.com/rexshack
+- https://rexshack.tebex.store
