@@ -302,6 +302,13 @@ local function load(veh)
     SetPedConfigFlag(s.ped, 292, true) -- stays in the seat
 end
 
+-- The vehicle to put a suspect in. This is asked every frame, so the search runs four times a second.
+local beside, besideAt = nil, -1000
+local function vehicleBeside()
+    if GetGameTimer() - besideAt >= 250 then beside, besideAt = P.nearestVehicle(), GetGameTimer() end
+    return beside and DoesEntityExist(beside) and beside or nil
+end
+
 -- What E does right now: returns a help text, a function and its argument.
 local function action(ped, pos)
     if P.nearBooking(pos) then
@@ -314,7 +321,7 @@ local function action(ped, pos)
     end
     if IsPedInAnyVehicle(ped, false) then return end
     if led then
-        local veh = P.nearestVehicle()
+        local veh = vehicleBeside()
         if veh and freeSeat(veh) then return 'help_load', load, veh end
         return 'help_release', letGo
     end

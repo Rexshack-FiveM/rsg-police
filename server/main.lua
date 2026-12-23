@@ -172,10 +172,10 @@ function P.endDuty(src, reason, now)
     duty[src] = nil
     P.dropCallout(src, s)
     P.dropEscort(src)
+    TriggerClientEvent('rsg-police:client:duty', src, nil) -- also at the character screen, where the player stays connected
     if now then
         P.remove(s.veh)
     else
-        TriggerClientEvent('rsg-police:client:duty', src, nil)
         notify(src, reason, reason == 'duty_ended' and 'success' or 'warn')
         if s.callouts + s.arrests > 0 then notify(src, 'duty_summary', 'info', 'money', s.callouts, s.arrests, s.total) end
         SetTimeout(6000, function() P.remove(s.veh) end)

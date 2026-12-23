@@ -14,7 +14,7 @@ P.closeTablet = close
 function P.openTablet(person)
     if isOpen or not P.state or IsPauseMenuActive() or IsNuiFocused() or IsEntityDead(PlayerPedId()) then return end
     local data = P.request('tablet')
-    if not data or isOpen or not P.state then return end
+    if not data or isOpen or not P.state or IsNuiFocused() then return end
     isOpen = true
     SetNuiFocus(true, true)
     SetNuiFocusKeepInput(true)
