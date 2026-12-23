@@ -107,6 +107,7 @@ end
 
 -- Honest work: reputation through rsg-reputation when it runs. In its own thread, so the job never waits for it.
 function P.reputation(src, points)
+    Employment.Work(src, Config.Job, points) -- counts for the weekly job report of rsg-jobcentre
     local rep = Config.Reputation
     if not rep or (points or 0) <= 0 or GetResourceState('rsg-reputation') ~= 'started' then return end
     CreateThread(function()
@@ -189,6 +190,7 @@ guarded('hire', function(src)
     if not Config.OpenHiring then return fail('err_closed') end
     if core:IsDead(src) ~= false or not P.stationAt(src) then return fail('err_station') end
     if core:HasJob(src, Config.Job) then return fail('err_switch') end
+    if Employment.Apply(src, Config.Job) then return { ok = true } end -- rsg-jobcentre decides who gets the job
     if core:JobLimitReached(src, Config.Job) then return fail('err_limit') end
     if not core:SetJob(src, Config.Job, Config.Grade) then return fail('err_generic') end
     P.log(Config.LogHire, 'hire', { src = src, title = 'Joined the police', level = 'info' })

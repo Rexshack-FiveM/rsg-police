@@ -19,7 +19,7 @@ Crimes in the other RSG resources already alert everybody who works for the poli
 A player in cuffs can be sent to Bolingbroke from the booking point of a station. A panel shows the time left. Belongings are kept and given back on release. Leaving the server does not shorten the time: only time spent in the game counts.
 
 ## Becoming an officer
-Nobody can sign up by themselves, because officers can fine and jail other players. Hire the first chief with `/setjob [id] police 2`. The chief hires, promotes and dismisses officers in the tablet. To let everybody join at a station, set `Config.OpenHiring = true`.
+With rsg-jobcentre, players apply at the job centre and need citizen reputation level 2. Without it nobody can sign up by themselves, because officers can fine and jail other players. Hire the first chief with `/setjob [id] police 2`. The chief hires, promotes and dismisses officers in the tablet. To let everybody join at a station, set `Config.OpenHiring = true`.
 
 ## Install
 1. Requires oxmysql and rsg-core. rsg-core 2.15.1 adds the Discord channel. Add `ensure rsg-police` to server.cfg after rsg-core and rsg-inventory.
@@ -35,6 +35,9 @@ See DOCS.md for details.
 ## Discord log
 Uses the shared webhook system of rsg-core, channel `police`. Set `set rsg_webhook_police "https://discord.com/api/webhooks/..."` (or the default `set rsg_webhook`) in server.cfg. Nothing is sent until a webhook is set.
 Logged: hiring, promotions and dismissals (`Config.LogHire`), going off duty (`Config.LogDuty`), players cuffed or leaving while cuffed (`Config.LogCuffs`), fines and prison (`Config.LogCharges`), early releases (`Config.LogRelease`) and, off by default, finished callouts (`Config.LogCallouts`).
+
+## 1.1.0: job centre
+With rsg-jobcentre running, signing up sends an application, and finished work counts for the weekly job report. Without it everything works as before. Requires rsg-core 2.16.0. Officers apply at the job centre and need citizen reputation level 2; the chief is still appointed by staff.
 
 ## Support
 - https://buymeacoffee.com/rexshack

@@ -116,6 +116,9 @@ None of this has been seen in the game yet.
 - Callouts: how hard the chase and the fights are, and whether suspects stand well at the places.
 - Ammo of the stun gun.
 
+## 1.1.0: job centre
+With rsg-jobcentre running, signing up sends an application, and finished work counts for the weekly job report. Without it everything works as before. Requires rsg-core 2.16.0. Officers apply at the job centre and need citizen reputation level 2; the chief is still appointed by staff.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store
