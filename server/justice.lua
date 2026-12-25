@@ -136,7 +136,7 @@ CreateThread(function()
 end)
 
 ---------------------------------------------------------------- charges
-local function fineOf(c) return math.floor(tonumber(Economy.Price('fare', c.fine)) or c.fine) end
+local function fineOf(c) return math.floor(tonumber(Economy.Price('fare', c.fine, 'cost')) or c.fine) end
 
 -- Takes a fine from the bank and then from cash. Returns what could be taken.
 local function take(target, amount)

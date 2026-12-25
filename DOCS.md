@@ -127,6 +127,9 @@ With rsg-jobcentre running, signing up sends an application, and finished work c
 - Any fine or arrest from the tablet clears the entry. The player is not told that they are wanted.
 - rsg-drone uses `CheckPerson` for its scanner. Nothing else changes for people on the list.
 
+## 1.2.1: automatic balance
+Fines do not follow the automatic balance of rsg-economy 1.4.0, which can change what the police job pays.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store
