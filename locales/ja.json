@@ -177,5 +177,15 @@
   "tab_dismiss": "解雇",
   "tab_prisoners": "受刑者",
   "tab_no_prisoners": "服役中の人はいません。",
-  "tab_release": "釈放"
+  "tab_release": "釈放",
+  "err_unknown_person": "そのフルネームの人はいません。",
+  "err_same_name": "同じ名前の人が二人います。",
+  "wanted_suspect": "手配中の容疑者",
+  "tab_wanted": "指名手配",
+  "tab_is_wanted": "手配中",
+  "tab_wanted_new": "新規登録",
+  "tab_full_name": "名と姓",
+  "tab_wanted_add": "リストに追加",
+  "tab_wanted_none": "手配中の人はいません。",
+  "tab_wanted_remove": "削除"
 }

@@ -1,7 +1,7 @@
 // The job panel, and the police tablet: charges, records and staff.
 const panel = document.getElementById('panel')
 const tablet = document.getElementById('tablet')
-const S = { labels: {}, tab: 'charge', data: null, person: null, info: null, picked: new Set(), people: null, car: undefined, record: null, staff: null, busy: false }
+const S = { labels: {}, tab: 'charge', data: null, person: null, info: null, picked: new Set(), people: null, car: undefined, record: null, wanted: null, wantedFor: new Set(), staff: null, busy: false }
 
 function h(tag, props, ...kids) {
   const el = document.createElement(tag)
@@ -104,7 +104,7 @@ function chargePage() {
   const near = list(S.data.near)
   const person = near.find((p) => p.id === S.person)
   const side = [h('h3', {}, t('tab_near')), ...near.map((p) => h('button', { class: p.id === S.person ? 'item on' : 'item', onclick: () => choosePerson(p.id) },
-    h('span', {}, p.name), p.cuffed ? h('span', { class: 'chip cuffed' }, t('tab_cuffed')) : null))]
+    h('span', {}, p.name), p.wanted ? h('span', { class: 'chip cuffed' }, '! ' + t('tab_is_wanted')) : null, p.cuffed ? h('span', { class: 'chip cuffed' }, t('tab_cuffed')) : null))]
   if (!near.length) side.push(h('p', { class: 'empty' }, t('tab_nobody')))
   side.push(button('', t('tab_refresh'), async () => { const d = await ask('tablet'); if (d) { S.data = d; if (!list(d.near).some((p) => p.id === S.person)) S.person = null } draw() }))
   if (!person || !S.info) return [side, [h('p', { class: 'empty' }, t('tab_choose'))]]
@@ -146,6 +146,29 @@ function recordsPage() {
   return [side, S.record ? [h('h3', {}, S.record.name), records(S.record.records)] : [h('p', { class: 'empty' }, t('tab_records_help'))]]
 }
 
+async function wantedDo(name, data) {
+  const res = await ask(name, data)
+  if (!res) return
+  if (name === 'wantedAdd') Object.assign(S, { wantedFor: new Set(), wantedText: '' })
+  S.wanted = list(res.wanted)
+  draw()
+  if (data) toast('tab_done', true)
+}
+
+function wantedPage() {
+  const name = h('input', { type: 'text', maxLength: 60, placeholder: t('tab_full_name'), 'aria-label': t('tab_full_name'), value: S.wantedText || '', oninput: () => { S.wantedText = name.value }, ...typing })
+  const side = [h('h3', {}, t('tab_wanted_new')), h('div', { class: 'search' }, name),
+    ...list(S.data.charges).map((c) => h('button', { class: 'charge', style: 'width:100%;margin-bottom:6px', 'aria-pressed': String(S.wantedFor.has(c.id)), onclick: () => {
+      S.wantedFor.has(c.id) ? S.wantedFor.delete(c.id) : S.wantedFor.add(c.id)
+      draw()
+    } }, h('span', { class: 'box', style: 'flex:none' }, icon('check')), h('span', {}, chargeName(c.id)))),
+    button('go', t('tab_wanted_add'), () => wantedDo('wantedAdd', { name: S.wantedText || '', charges: [...S.wantedFor] }), !S.wantedFor.size)]
+  const rows = list(S.wanted).map((w) => h('div', { class: 'row' },
+    h('div', { class: 'name' }, h('div', {}, w.name), h('small', { class: 'muted' }, list(w.charges).map(chargeName).join(', ')), h('br'), h('small', { class: 'muted' }, `${date(w.created)} · ${w.officer}`)),
+    button('', t('tab_wanted_remove'), () => wantedDo('wantedRemove', { cid: w.cid }))))
+  return [side, [h('h3', {}, t('tab_wanted')), ...(rows.length ? rows : [h('p', { class: 'empty' }, t('tab_wanted_none'))])]]
+}
+
 async function staffDo(name, data) {
   if (!await ask(name, data)) return
   await loadStaff()
@@ -181,9 +204,9 @@ function staffPage() {
 function draw() {
   if (!S.data) return
   const scroll = [...tablet.querySelectorAll('.side, .view')].map((el) => el.scrollTop)
-  const tabs = [['charge', 'tab_charge'], ['records', 'tab_records']]
+  const tabs = [['charge', 'tab_charge'], ['records', 'tab_records'], ['wanted', 'tab_wanted']]
   if (S.data.boss) tabs.push(['staff', 'tab_staff'])
-  const [side, view] = { charge: chargePage, records: recordsPage, staff: staffPage }[S.tab]()
+  const [side, view] = { charge: chargePage, records: recordsPage, wanted: wantedPage, staff: staffPage }[S.tab]()
   tablet.replaceChildren(
     h('div', { class: 'head' }, h('div', { class: 'logo' }, icon('shield')), h('h2', {}, t('tab_title')),
       h('div', { class: 'tabs' }, tabs.map(([id, key]) => h('button', { class: S.tab === id ? 'tab on' : 'tab', 'aria-current': S.tab === id ? 'page' : null, onclick: () => {
@@ -191,6 +214,7 @@ function draw() {
         S.staff = null
         draw()
         if (id === 'staff') loadStaff()
+        if (id === 'wanted') wantedDo('wanted')
       } }, t(key)))),
       h('button', { class: 'x', title: t('tab_close'), 'aria-label': t('tab_close'), onclick: () => post('close') }, icon('close'))),
     h('div', { class: 'body' }, h('div', { class: 'side' }, side), h('div', { class: 'view' }, view)))
@@ -202,7 +226,7 @@ window.addEventListener('message', ({ data }) => {
   if (data.action === 'panel') { drawPanel(data); panel.hidden = false }
   if (data.action === 'closeTablet') tablet.hidden = true
   if (data.action === 'openTablet') {
-    Object.assign(S, { labels: data.labels, data: data.data, tab: 'charge', person: null, info: null, picked: new Set(), people: null, car: undefined, record: null, staff: null, busy: false, nameText: '', plateText: '' })
+    Object.assign(S, { labels: data.labels, data: data.data, tab: 'charge', person: null, info: null, picked: new Set(), people: null, car: undefined, record: null, wanted: null, wantedFor: new Set(), wantedText: '', staff: null, busy: false, nameText: '', plateText: '' })
     draw()
     tablet.hidden = false
     if (data.person && list(data.data.near).some((p) => p.id === data.person)) choosePerson(data.person)

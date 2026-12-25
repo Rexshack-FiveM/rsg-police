@@ -177,5 +177,15 @@
   "tab_dismiss": "Renvoyer",
   "tab_prisoners": "Détenus",
   "tab_no_prisoners": "Personne n'est en prison.",
-  "tab_release": "Libérer"
+  "tab_release": "Libérer",
+  "err_unknown_person": "Personne ne porte ce nom complet.",
+  "err_same_name": "Deux personnes portent ce nom.",
+  "wanted_suspect": "Suspect recherché",
+  "tab_wanted": "Recherchés",
+  "tab_is_wanted": "recherché",
+  "tab_wanted_new": "Nouvelle entrée",
+  "tab_full_name": "Prénom et nom",
+  "tab_wanted_add": "Mettre sur la liste",
+  "tab_wanted_none": "Personne n'est recherché.",
+  "tab_wanted_remove": "Retirer"
 }

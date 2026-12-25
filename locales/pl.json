@@ -177,5 +177,15 @@
   "tab_dismiss": "Zwolnij",
   "tab_prisoners": "Więźniowie",
   "tab_no_prisoners": "Nikogo nie ma w więzieniu.",
-  "tab_release": "Wypuść"
+  "tab_release": "Wypuść",
+  "err_unknown_person": "Nie ma nikogo o takim imieniu i nazwisku.",
+  "err_same_name": "Dwie osoby mają takie imię i nazwisko.",
+  "wanted_suspect": "Poszukiwany podejrzany",
+  "tab_wanted": "Poszukiwani",
+  "tab_is_wanted": "na liście poszukiwanych",
+  "tab_wanted_new": "Nowy wpis",
+  "tab_full_name": "Imię i nazwisko",
+  "tab_wanted_add": "Dodaj do listy",
+  "tab_wanted_none": "Nikt nie jest poszukiwany.",
+  "tab_wanted_remove": "Usuń"
 }

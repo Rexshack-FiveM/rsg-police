@@ -10,7 +10,7 @@ A police job. Officers go on duty at a station, take a patrol vehicle, cuff and 
 3. **Callouts** come while you sit in your patrol vehicle. Press **G** to accept, and follow the route.
 4. Suspects run, fight or give up. Aim at them, use the stun gun or wear them out. When they give up, put them in cuffs with **E**, lead them to your vehicle and bring them to a station.
 5. **Players**: aim at them with rsg-target (Left Alt) to cuff, lead, put in a vehicle or charge.
-6. **F6** opens the tablet: charges, earlier records, number plates and, for the chief, staff and prisoners.
+6. **F6** opens the tablet: charges, earlier records, number plates, the wanted list and, for the chief, staff and prisoners.
 7. `/backup` shows your position to every officer on duty. Go off duty at the station, or anywhere with `/policeduty`.
 
 Crimes in the other RSG resources already alert everybody who works for the police.
@@ -23,7 +23,7 @@ With rsg-jobcentre, players apply at the job centre and need citizen reputation 
 
 ## Install
 1. Requires oxmysql and rsg-core. rsg-core 2.15.1 adds the Discord channel. Add `ensure rsg-police` to server.cfg after rsg-core and rsg-inventory.
-2. The two tables are created on the first start. To do it yourself, import `sql/rsg-police.sql` and set `Config.AutoDatabase = false`.
+2. The three tables are created on the first start. To do it yourself, import `sql/rsg-police.sql` and set `Config.AutoDatabase = false`.
 3. Used when they run: rsg-inventory 2.12.0 (stun gun in the police armory, belongings of prisoners), rsg-target, rsg-dealership (owners of number plates), rsg-fuel, rsg-economy, rsg-reputation 1.2.16 (history text), rsg-phone and rsg-anticheat.
 
 The item `weapon_stungun` (230 g) is added by itself when it is missing.
@@ -38,6 +38,9 @@ Logged: hiring, promotions and dismissals (`Config.LogHire`), going off duty (`C
 
 ## 1.1.0: job centre
 With rsg-jobcentre running, signing up sends an application, and finished work counts for the weekly job report. Without it everything works as before. Requires rsg-core 2.16.0. Officers apply at the job centre and need citizen reputation level 2; the chief is still appointed by staff.
+
+## 1.2.0: wanted list
+The tablet has a new page, **Wanted**. Officers put somebody on it with their full name and the charges. The next fine or arrest takes them off again, and entries end after `Config.Wanted.days` (14). The police drone of rsg-drone recognises these people, and the suspects of AI callouts. The new table `rsg_police_wanted` is created on start. Discord: `Config.LogWanted`.
 
 ## Support
 - https://buymeacoffee.com/rexshack

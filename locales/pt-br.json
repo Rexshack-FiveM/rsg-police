@@ -177,5 +177,15 @@
   "tab_dismiss": "Demitir",
   "tab_prisoners": "Presos",
   "tab_no_prisoners": "Ninguém está preso.",
-  "tab_release": "Soltar"
+  "tab_release": "Soltar",
+  "err_unknown_person": "Não há ninguém com esse nome completo.",
+  "err_same_name": "Duas pessoas têm esse nome.",
+  "wanted_suspect": "Suspeito procurado",
+  "tab_wanted": "Procurados",
+  "tab_is_wanted": "na lista de procurados",
+  "tab_wanted_new": "Novo registro",
+  "tab_full_name": "Nome e sobrenome",
+  "tab_wanted_add": "Pôr na lista",
+  "tab_wanted_none": "Ninguém está sendo procurado.",
+  "tab_wanted_remove": "Remover"
 }

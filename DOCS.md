@@ -48,6 +48,7 @@ Offered to an officer who sits in their own patrol vehicle.
 `/policetab` or F6, on duty only. Push-to-talk works while it is open, except while typing.
 - **Charge**: people within `ChargeDistance`, the charges, and earlier entries.
 - **Records**: search by name; look up a number plate (cars sold by rsg-dealership).
+- **Wanted**: people the police look for. The full name has to be right, so nobody can look through all characters.
 - **Staff** (from `BossGrade`): hire somebody nearby, change ranks up to your own, dismiss officers of a lower rank who are online, and release prisoners.
 
 ## Reputation
@@ -65,6 +66,7 @@ Needs rsg-reputation. `Config.Reputation`: 3 points per finished callout and per
 | `Charges`, `ChargeDistance`, `ChargeCooldown` | Fines and minutes. A new charge needs a text `charge_<id>` in every locale |
 | `Jail` | Longest sentence, belongings, saving |
 | `Tablet`, `BackupCommand`, `BackupSeconds` | Tablet key and backup calls |
+| `Wanted` | Days an entry on the wanted list lasts (0: no end) |
 | `Callouts`, `Moods` | Kinds, timing, distances and difficulty |
 | `Pay`, `Reputation`, `PanelPosition`, `Ace` | Pay, reputation, the panel and the staff permission |
 | `Log...` | Discord log switches |
@@ -86,10 +88,10 @@ Needs rsg-reputation. `Config.Reputation`: 3 points per finished callout and per
 Without rsg-target, E at the station goes on and off duty and G takes the next vehicle. The tablet lists the people close enough to charge.
 
 ## Exports
-Server: `IsOnDuty(src)`, `GetOfficers()` (ids of officers on duty who are not down), `IsCuffed(src)`, `IsJailed(src)`. Client: `IsOnDuty()`, `IsCuffed()`.
+Server: `IsOnDuty(src)`, `GetOfficers()` (ids of officers on duty who are not down), `IsCuffed(src)`, `IsJailed(src)`, `IsWanted(src)`, `CheckPerson(ped)` (`{ key, name, reason }` for a wanted player or a callout suspect who is still free, otherwise nil). Client: `IsOnDuty()`, `IsCuffed()`.
 
 ## Database
-`rsg_police_records`: every fine and sentence. `rsg_police_jail`: seconds left for each prisoner. Both are cleaned when a character is deleted.
+`rsg_police_records`: every fine and sentence. `rsg_police_jail`: seconds left for each prisoner. `rsg_police_wanted`: the wanted list. All are cleaned when a character is deleted.
 
 ## Security
 - Every request checks duty, grade, distance and routing bucket on the server, and one request per player runs at a time.
@@ -105,6 +107,7 @@ Channel `police` (`set rsg_webhook_police`).
 | `duty` (going off duty) | `LogDuty` | on |
 | `cuff`, `cuff_left` | `LogCuffs` | on |
 | `fine`, `jail` | `LogCharges` | on |
+| `wanted`, `wanted_off` | `LogWanted` | on |
 | `release` | `LogRelease` | on |
 | `callout` | `LogCallouts` | off |
 
@@ -118,6 +121,11 @@ None of this has been seen in the game yet.
 
 ## 1.1.0: job centre
 With rsg-jobcentre running, signing up sends an application, and finished work counts for the weekly job report. Without it everything works as before. Requires rsg-core 2.16.0. Officers apply at the job centre and need citizen reputation level 2; the chief is still appointed by staff.
+
+## 1.2.0: wanted list
+- Only officers on duty see and change the list. An officer cannot add themselves. When two characters share a name, neither can be added.
+- Any fine or arrest from the tablet clears the entry. The player is not told that they are wanted.
+- rsg-drone uses `CheckPerson` for its scanner. Nothing else changes for people on the list.
 
 ## Support
 - https://buymeacoffee.com/rexshack

@@ -71,6 +71,9 @@ Config.Tablet = { command = 'policetab', key = 'F6' } -- key: players can rebind
 Config.BackupCommand = 'backup' -- marks your position for every officer on duty (false for none)
 Config.BackupSeconds = 90       -- how long the mark stays, and the wait before the next one
 
+-- The wanted list in the tablet. A police drone (rsg-drone) recognises the people on it. days: entries older than this go (0: never).
+Config.Wanted = { days = 14 }
+
 -- AI callouts, offered to officers who are in their patrol vehicle.
 Config.Callouts = {
     enabled = true,
@@ -120,5 +123,6 @@ Config.LogHire = true      -- hired, promoted, dismissed
 Config.LogDuty = true      -- one entry when an officer goes off duty
 Config.LogCuffs = true     -- players cuffed, and players who leave while cuffed
 Config.LogCharges = true   -- fines and prison sentences
+Config.LogWanted = true    -- put on the wanted list, or taken off by hand
 Config.LogRelease = true   -- released before the time was up
 Config.LogCallouts = false -- finished callouts

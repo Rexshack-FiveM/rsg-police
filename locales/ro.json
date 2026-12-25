@@ -177,5 +177,15 @@
   "tab_dismiss": "Concediază",
   "tab_prisoners": "Deținuți",
   "tab_no_prisoners": "Nimeni nu este la închisoare.",
-  "tab_release": "Eliberează"
+  "tab_release": "Eliberează",
+  "err_unknown_person": "Nu există nimeni cu acest nume complet.",
+  "err_same_name": "Două persoane au acest nume.",
+  "wanted_suspect": "Suspect căutat",
+  "tab_wanted": "Căutați",
+  "tab_is_wanted": "pe lista de căutați",
+  "tab_wanted_new": "Înregistrare nouă",
+  "tab_full_name": "Prenume și nume",
+  "tab_wanted_add": "Pune pe listă",
+  "tab_wanted_none": "Nimeni nu este căutat.",
+  "tab_wanted_remove": "Scoate"
 }

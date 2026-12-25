@@ -39,6 +39,7 @@ end)
 local GENERIC = { ok = false, err = 'err_generic' }
 -- Requests of the page and the fields each one sends on.
 local ASKS = { tablet = {}, person = { 'id' }, charge = { 'id', 'charges', 'jail' }, search = { 'text' }, record = { 'cid' }, plate = { 'plate' },
+    wanted = {}, wantedAdd = { 'name', 'charges' }, wantedRemove = { 'cid' },
     staff = {}, recruit = { 'id' }, grade = { 'id', 'grade' }, dismiss = { 'id' }, unjail = { 'id' } }
 for name, fields in pairs(ASKS) do
     RegisterNUICallback(name, function(data, cb)

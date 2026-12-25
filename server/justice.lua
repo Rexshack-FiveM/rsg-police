@@ -15,7 +15,7 @@ MySQL.ready(function()
             if query:find('%S') then MySQL.query.await(query) end
         end
     end
-    ready = true
+    ready, P.ready = true, true
 end)
 
 function P.isJailed(src) return jailed[src] ~= nil or jailQueue[src] ~= nil end
@@ -197,6 +197,7 @@ guarded('charge', function(src, id, list, jail)
     if minutes > 0 and not sentence(target, targetCid, minutes) then minutes = 0 end
     MySQL.insert('INSERT INTO rsg_police_records (citizenid, name, officer, charges, fine, paid, minutes, created) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
         { targetCid, name, officer, json.encode(names), fine, paid, minutes, now })
+    P.clearWanted(targetCid) -- caught
     if paid > 0 then notify(target, 'you_fined', 'warn', 'money', paid) end
     if minutes > 0 then notify(target, 'you_jailed', 'warn', 'lock', minutes) end
     notify(src, 'charged', 'success', nil, name, paid, fine)
@@ -248,7 +249,7 @@ guarded('tablet', function(src)
         local other = P.target(src, tonumber(id))
         local gap = other and P.gap(src, other)
         if gap and gap <= Config.ChargeDistance and not jailed[other] then
-            near[#near + 1] = { id = other, name = P.nameOf(other), cuffed = P.isCuffed(other) }
+            near[#near + 1] = { id = other, name = P.nameOf(other), cuffed = P.isCuffed(other), wanted = P.isWanted(core:GetCitizenId(other)) }
         end
     end
     local list = {}

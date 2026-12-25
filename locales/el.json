@@ -177,5 +177,15 @@
   "tab_dismiss": "Απόλυση",
   "tab_prisoners": "Κρατούμενοι",
   "tab_no_prisoners": "Κανείς δεν είναι στη φυλακή.",
-  "tab_release": "Αποφυλάκιση"
+  "tab_release": "Αποφυλάκιση",
+  "err_unknown_person": "Δεν υπάρχει κανείς με αυτό το ονοματεπώνυμο.",
+  "err_same_name": "Δύο άτομα έχουν αυτό το όνομα.",
+  "wanted_suspect": "Καταζητούμενος ύποπτος",
+  "tab_wanted": "Καταζητούμενοι",
+  "tab_is_wanted": "καταζητείται",
+  "tab_wanted_new": "Νέα εγγραφή",
+  "tab_full_name": "Όνομα και επώνυμο",
+  "tab_wanted_add": "Προσθήκη στη λίστα",
+  "tab_wanted_none": "Δεν καταζητείται κανείς.",
+  "tab_wanted_remove": "Αφαίρεση"
 }

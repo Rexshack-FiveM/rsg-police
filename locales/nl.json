@@ -177,5 +177,15 @@
   "tab_dismiss": "Ontslaan",
   "tab_prisoners": "Gevangenen",
   "tab_no_prisoners": "Er zit niemand in de gevangenis.",
-  "tab_release": "Vrijlaten"
+  "tab_release": "Vrijlaten",
+  "err_unknown_person": "Er is niemand met die volledige naam.",
+  "err_same_name": "Twee mensen hebben die naam.",
+  "wanted_suspect": "Gezochte verdachte",
+  "tab_wanted": "Gezocht",
+  "tab_is_wanted": "gezocht",
+  "tab_wanted_new": "Nieuwe vermelding",
+  "tab_full_name": "Voor- en achternaam",
+  "tab_wanted_add": "Op de lijst zetten",
+  "tab_wanted_none": "Er wordt niemand gezocht.",
+  "tab_wanted_remove": "Verwijderen"
 }

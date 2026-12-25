@@ -177,5 +177,15 @@
   "tab_dismiss": "Dismiss",
   "tab_prisoners": "Prisoners",
   "tab_no_prisoners": "Nobody is in prison.",
-  "tab_release": "Release"
+  "tab_release": "Release",
+  "err_unknown_person": "There is nobody with that full name.",
+  "err_same_name": "Two people have that name.",
+  "wanted_suspect": "Wanted suspect",
+  "tab_wanted": "Wanted",
+  "tab_is_wanted": "wanted",
+  "tab_wanted_new": "New entry",
+  "tab_full_name": "First and last name",
+  "tab_wanted_add": "Put on the list",
+  "tab_wanted_none": "Nobody is wanted.",
+  "tab_wanted_remove": "Take off"
 }
