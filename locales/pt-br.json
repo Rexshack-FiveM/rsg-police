@@ -187,5 +187,9 @@
   "tab_full_name": "Nome e sobrenome",
   "tab_wanted_add": "Pôr na lista",
   "tab_wanted_none": "Ninguém está sendo procurado.",
-  "tab_wanted_remove": "Remover"
+  "tab_wanted_remove": "Remover",
+  "target_impound": "Apreender",
+  "impounded": "%s (%s) enviado para o pátio de apreensão.",
+  "err_impound": "Só carros de jogadores podem ser apreendidos.",
+  "err_no_lot": "O pátio de apreensão está fechado agora."
 }

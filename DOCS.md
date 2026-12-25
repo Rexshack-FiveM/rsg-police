@@ -78,6 +78,7 @@ Needs rsg-reputation. `Config.Reputation`: 3 points per finished callout and per
 |---|---|---|
 | `/policeduty` | Officers | On duty at a station, off duty anywhere |
 | `/cuff`, `/escort`, `/putin`, `/takeout` | On duty | Act on the nearest player. `/cuff` also takes cuffs off |
+| `/impound` | On duty | Sends the nearest empty car of a player to the impound lot |
 | `/policetab` (F6) | On duty | The tablet |
 | `/backup` | On duty | Show your position to the others |
 | `/callouts` | On duty | Turn callouts off and on for yourself |
@@ -129,6 +130,9 @@ With rsg-jobcentre running, signing up sends an application, and finished work c
 
 ## 1.2.1: automatic balance
 Fines do not follow the automatic balance of rsg-economy 1.4.0, which can change what the police job pays.
+
+## 1.3.0: impounding
+An officer on duty can send an empty car that belongs to a player to the impound lot of rsg-garages: aim at it with rsg-target and choose **Impound**, or stand next to it and use `/impound`. The owner gets a message and pays to get it back. `Config.ImpoundGrade` is the lowest rank that can do it, `Config.LogImpound` logs it to Discord. Needs rsg-garages 1.0.0 and rsg-dealership 1.12.0.
 
 ## Support
 - https://buymeacoffee.com/rexshack

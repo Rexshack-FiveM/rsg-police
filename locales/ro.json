@@ -187,5 +187,9 @@
   "tab_full_name": "Prenume și nume",
   "tab_wanted_add": "Pune pe listă",
   "tab_wanted_none": "Nimeni nu este căutat.",
-  "tab_wanted_remove": "Scoate"
+  "tab_wanted_remove": "Scoate",
+  "target_impound": "Reține mașina",
+  "impounded": "%s (%s) a fost trimisă la parcul de reținere.",
+  "err_impound": "Doar mașinile jucătorilor pot fi reținute.",
+  "err_no_lot": "Parcul de reținere este închis acum."
 }

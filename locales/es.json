@@ -187,5 +187,9 @@
   "tab_full_name": "Nombre y apellido",
   "tab_wanted_add": "Poner en la lista",
   "tab_wanted_none": "No se busca a nadie.",
-  "tab_wanted_remove": "Quitar"
+  "tab_wanted_remove": "Quitar",
+  "target_impound": "Llevar al depósito",
+  "impounded": "%s (%s) enviado al depósito.",
+  "err_impound": "Solo se pueden llevar al depósito coches de jugadores.",
+  "err_no_lot": "El depósito está cerrado ahora."
 }

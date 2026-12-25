@@ -2,7 +2,7 @@ fx_version 'cerulean'
 game 'gta5'
 name 'rsg-police'
 author 'RexShack'
-version '1.2.1'
+version '1.3.0'
 repository 'https://github.com/Rexshack-FiveM/rsg-police'
 description 'RSG police job for FiveM for GTA V Enhanced: duty, patrol cars, cuffs, fines, jail, a records tablet and AI callouts'
 shared_scripts { '@rsg-core/shared/locale.lua', '@rsg-core/shared/callback.lua', 'shared/config.lua', 'shared/locations.lua' }

@@ -42,6 +42,9 @@ With rsg-jobcentre running, signing up sends an application, and finished work c
 ## 1.2.0: wanted list
 The tablet has a new page, **Wanted**. Officers put somebody on it with their full name and the charges. The next fine or arrest takes them off again, and entries end after `Config.Wanted.days` (14). The police drone of rsg-drone recognises these people, and the suspects of AI callouts. The new table `rsg_police_wanted` is created on start. Discord: `Config.LogWanted`.
 
+## 1.3.0: impounding
+An officer on duty can send an empty car that belongs to a player to the impound lot of rsg-garages: aim at it with rsg-target and choose **Impound**, or stand next to it and use `/impound`. The owner gets a message and pays to get it back. `Config.ImpoundGrade` is the lowest rank that can do it, `Config.LogImpound` logs it to Discord. Needs rsg-garages 1.0.0 and rsg-dealership 1.12.0.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

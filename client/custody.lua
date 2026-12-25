@@ -97,6 +97,15 @@ local function takeOut(veh)
     P.request('takeOut', id)
 end
 
+-- An empty car of a player goes to the impound lot of rsg-garages.
+local function isPlayerCar(veh) return Entity(veh).state.rsg_owner ~= nil end
+local function canImpound(veh) return GetResourceState('rsg-garages') == 'started' and isPlayerCar(veh) and GetVehicleNumberOfPassengers(veh) == 0 and IsVehicleSeatFree(veh, -1) end
+local function impound(veh)
+    veh = veh or nearestVehicle()
+    if not veh or not isPlayerCar(veh) then return P.notify('err_impound', 'warn') end
+    P.request('impound', NetworkGetNetworkIdFromEntity(veh))
+end
+
 RegisterNetEvent('rsg-police:client:escorting', function(id) escorting = id end)
 
 function P.registerActions()
@@ -117,6 +126,8 @@ function P.registerActions()
             canInteract = function() return P.state ~= nil and escorting ~= nil end, onSelect = function(d) act(putIn, d.entity) end },
         { name = 'police_take', label = L('target_take'), icon = 'fa-solid fa-person-walking-arrow-right', distance = Config.VehicleDistance,
             canInteract = function(ent) return P.state ~= nil and cuffedIn(ent) ~= nil end, onSelect = function(d) act(takeOut, d.entity) end },
+        { name = 'police_impound', label = L('target_impound'), icon = 'fa-solid fa-warehouse', distance = Config.VehicleDistance,
+            canInteract = function(ent) return P.state ~= nil and canImpound(ent) end, onSelect = function(d) act(impound, d.entity) end },
     })
 end
 
@@ -132,6 +143,7 @@ command(cmd.escort, function()
 end)
 command(cmd.putIn, function() putIn() end)
 command(cmd.takeOut, function() takeOut() end)
+command(cmd.impound, function() impound() end)
 
 ---------------------------------------------------------------- the one in cuffs
 local function detach()

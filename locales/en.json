@@ -187,5 +187,9 @@
   "tab_full_name": "First and last name",
   "tab_wanted_add": "Put on the list",
   "tab_wanted_none": "Nobody is wanted.",
-  "tab_wanted_remove": "Take off"
+  "tab_wanted_remove": "Take off",
+  "target_impound": "Impound",
+  "impounded": "%s (%s) sent to the impound lot.",
+  "err_impound": "Only cars that belong to a player can be impounded.",
+  "err_no_lot": "The impound lot is closed right now."
 }

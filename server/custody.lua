@@ -159,3 +159,19 @@ function P.custodyGone(src)
         P.uncuff(src)
     end
 end
+
+---------------------------------------------------------------- impounding
+guarded('impound', function(src, net)
+    if not P.available(src) then return fail('err_not_on_duty') end
+    local _, grade = P.working(src)
+    if grade < Config.ImpoundGrade then return fail('err_grade') end
+    if inVehicle(src) then return fail('err_in_vehicle') end
+    if GetResourceState('rsg-garages') ~= 'started' or GetResourceState('rsg-dealership') ~= 'started' then return fail('err_no_lot') end
+    local veh, pos = P.entity(net, 2), P.pos(src)
+    if not veh or not pos or GetEntityRoutingBucket(veh) ~= GetPlayerRoutingBucket(src) or #(GetEntityCoords(veh) - pos) > Config.VehicleDistance + 3.0 then return fail('err_vehicle') end
+    local plate, label = exports['rsg-dealership']:ImpoundCar(net, 'police')
+    if not plate then return fail(label == 'err_occupied' and 'err_vehicle_used' or label == 'err_vehicle' and 'err_impound' or 'err_generic') end
+    notify(src, 'impounded', 'success', 'car', label, plate)
+    P.log(Config.LogImpound, 'impound', { src = src, title = 'Car impounded', level = 'info', fields = { { name = 'Car', value = label }, { name = 'Plate', value = plate } } })
+    return { ok = true }
+end)

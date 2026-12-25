@@ -27,13 +27,14 @@ Config.VehicleCooldown = 60  -- seconds between two vehicles for the same office
 Config.NoWantedLevel = true  -- the game's own police leave officers on duty alone
 
 -- Handling players. Commands work next to rsg-target; each one acts on the nearest player (false for none).
-Config.Commands = { cuff = 'cuff', escort = 'escort', putIn = 'putin', takeOut = 'takeout' }
+Config.Commands = { cuff = 'cuff', escort = 'escort', putIn = 'putin', takeOut = 'takeout', impound = 'impound' }
 Config.Cuffs = {
     distance = 2.0,   -- metres
     seconds = 3,      -- the suspect can still walk away during this time
     maxMinutes = 30,  -- cuffs come off by themselves after this long, in case the officer has left
 }
-Config.VehicleDistance = 5.0 -- metres to the vehicle a suspect is put in or taken out of
+Config.VehicleDistance = 5.0 -- metres to the vehicle a suspect is put in or taken out of, or that is impounded
+Config.ImpoundGrade = 0      -- lowest rank that can send a player's car to the impound lot (needs rsg-garages)
 
 -- The stun gun. It is added to the items when it is missing, and sold in the police armory of rsg-inventory.
 Config.StunGun = { name = 'weapon_stungun', item = { label = 'Stun gun', weight = 230, stack = 1, weapon = { hash = 'WEAPON_STUNGUN' },
@@ -124,5 +125,6 @@ Config.LogDuty = true      -- one entry when an officer goes off duty
 Config.LogCuffs = true     -- players cuffed, and players who leave while cuffed
 Config.LogCharges = true   -- fines and prison sentences
 Config.LogWanted = true    -- put on the wanted list, or taken off by hand
+Config.LogImpound = true   -- cars of players sent to the impound lot
 Config.LogRelease = true   -- released before the time was up
 Config.LogCallouts = false -- finished callouts

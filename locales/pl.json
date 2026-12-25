@@ -187,5 +187,9 @@
   "tab_full_name": "Imię i nazwisko",
   "tab_wanted_add": "Dodaj do listy",
   "tab_wanted_none": "Nikt nie jest poszukiwany.",
-  "tab_wanted_remove": "Usuń"
+  "tab_wanted_remove": "Usuń",
+  "target_impound": "Odholuj",
+  "impounded": "%s (%s) odesłano na parking depozytowy.",
+  "err_impound": "Odholować można tylko auta graczy.",
+  "err_no_lot": "Parking depozytowy jest teraz zamknięty."
 }

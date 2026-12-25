@@ -187,5 +187,9 @@
   "tab_full_name": "名と姓",
   "tab_wanted_add": "リストに追加",
   "tab_wanted_none": "手配中の人はいません。",
-  "tab_wanted_remove": "削除"
+  "tab_wanted_remove": "削除",
+  "target_impound": "押収する",
+  "impounded": "%s（%s）を車両保管所へ送りました。",
+  "err_impound": "押収できるのはプレイヤーの車だけです。",
+  "err_no_lot": "車両保管所は現在閉まっています。"
 }

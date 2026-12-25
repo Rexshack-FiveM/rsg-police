@@ -187,5 +187,9 @@
   "tab_full_name": "Prénom et nom",
   "tab_wanted_add": "Mettre sur la liste",
   "tab_wanted_none": "Personne n'est recherché.",
-  "tab_wanted_remove": "Retirer"
+  "tab_wanted_remove": "Retirer",
+  "target_impound": "Mettre en fourrière",
+  "impounded": "%s (%s) envoyée à la fourrière.",
+  "err_impound": "Seules les voitures des joueurs vont en fourrière.",
+  "err_no_lot": "La fourrière est fermée pour l'instant."
 }

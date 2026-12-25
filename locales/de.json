@@ -187,5 +187,9 @@
   "tab_full_name": "Vor- und Nachname",
   "tab_wanted_add": "Auf die Liste setzen",
   "tab_wanted_none": "Niemand wird gesucht.",
-  "tab_wanted_remove": "Entfernen"
+  "tab_wanted_remove": "Entfernen",
+  "target_impound": "Abschleppen lassen",
+  "impounded": "%s (%s) zum Abschlepphof geschickt.",
+  "err_impound": "Nur Autos von Spielern können abgeschleppt werden.",
+  "err_no_lot": "Der Abschlepphof ist gerade geschlossen."
 }
