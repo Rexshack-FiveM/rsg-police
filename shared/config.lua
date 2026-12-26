@@ -13,12 +13,16 @@ Config.Blip = { sprite = 60, colour = 29, scale = 0.8 } -- station blips (false 
 Config.StartCooldown = 30    -- seconds between going on duty twice
 
 -- Patrol vehicles. grade: lowest grade that may take it. plate: up to 4 letters, a number is added.
+-- An officer whose game is too old for one of the newer cars does not see it in the list.
 Config.Vehicles = {
     { model = 'police', label = 'Police Cruiser', grade = 0 },
+    { model = 'polbuffalo', label = 'Buffalo Cruiser', grade = 0 },
     { model = 'police2', label = 'Police Buffalo', grade = 1 },
     { model = 'police3', label = 'Police Interceptor', grade = 1 },
     { model = 'policeb', label = 'Police Bike', grade = 1, kind = 'bike' },
+    { model = 'polbuffalo6', label = 'Buffalo STX Pursuit', grade = 1 },
     { model = 'police4', label = 'Unmarked Cruiser', grade = 2 },
+    { model = 'polignus', label = 'Ignus Pursuit', grade = 2 }, -- two seats: a suspect rides in the front
 }
 Config.Plate = 'LSPD'
 Config.VehicleFuel = 100

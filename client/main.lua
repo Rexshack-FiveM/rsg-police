@@ -189,6 +189,7 @@ local function hire() P.request('hire') end
 local function startDuty() P.request('start') end
 local function endDuty() P.request('stop') end
 local function getVehicle(i) P.request('vehicle', i) end
+local function mayTake(v) return P.grade() >= v.grade and IsModelInCdimage(joaat(v.model)) end -- an older game does not have the newest cars
 
 local function removeZones()
     if GetResourceState('rsg-target') == 'started' then
@@ -208,7 +209,7 @@ local function registerTarget()
         }
         for n, v in ipairs(Config.Vehicles) do
             options[#options + 1] = { name = 'police_vehicle' .. n, label = L('target_vehicle', v.label), icon = 'fa-solid fa-car', distance = dist,
-                canInteract = function() return P.state ~= nil and P.grade() >= v.grade end, onSelect = function() getVehicle(n) end }
+                canInteract = function() return P.state ~= nil and mayTake(v) end, onSelect = function() getVehicle(n) end }
         end
         options[#options + 1] = { name = 'police_stop', label = L('target_stop'), icon = 'fa-solid fa-flag-checkered', distance = dist, canInteract = function() return P.state ~= nil end, onSelect = endDuty }
         zones[#zones + 1] = exports['rsg-target']:addSphereZone({ coords = s.door, radius = 1.5, name = 'rsg-police:door' .. i, options = options })
@@ -222,7 +223,7 @@ local choice = 0
 local function nextVehicle()
     for _ = 1, #Config.Vehicles do
         choice = choice % #Config.Vehicles + 1
-        if P.grade() >= Config.Vehicles[choice].grade then return getVehicle(choice) end
+        if mayTake(Config.Vehicles[choice]) then return getVehicle(choice) end
     end
 end
 

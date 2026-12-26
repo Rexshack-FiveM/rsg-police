@@ -138,6 +138,9 @@ An officer on duty can send an empty car that belongs to a player to the impound
 ## 1.4.0: security cameras
 The tablet has a page **Cameras** while rsg-cctv is running. It closes the tablet and opens the camera page: public cameras, evidence, and private cameras with the owner's permission or a warrant (`exports['rsg-cctv']:Open('police')`).
 
+## 1.5.0: new patrol cars
+Three cars from the newest game updates: **Buffalo Cruiser** (every rank), **Buffalo STX Pursuit** (from Officer) and **Ignus Pursuit** (Chief only). The Ignus has two seats, so a suspect rides in the front. An officer whose game does not have a car does not see it in the list. The Ignus needs game build 3889, the Buffalos 3751.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store
