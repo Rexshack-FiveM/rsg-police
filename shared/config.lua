@@ -17,10 +17,14 @@ Config.StartCooldown = 30    -- seconds between going on duty twice
 Config.Vehicles = {
     { model = 'police', label = 'Police Cruiser', grade = 0 },
     { model = 'polbuffalo', label = 'Buffalo Cruiser', grade = 0 },
+    { model = 'polterminus', label = 'Terminus Patrol', grade = 0 },
+    { model = 'polfaction2', label = 'Outreach Faction', grade = 0 }, -- two seats: a suspect rides in the front
     { model = 'police2', label = 'Police Buffalo', grade = 1 },
     { model = 'police3', label = 'Police Interceptor', grade = 1 },
     { model = 'policeb', label = 'Police Bike', grade = 1, kind = 'bike' },
     { model = 'polbuffalo6', label = 'Buffalo STX Pursuit', grade = 1 },
+    { model = 'polcaracara', label = 'Caracara Pursuit', grade = 1 },
+    { model = 'polcoquette4', label = 'Coquette D10 Pursuit', grade = 1 }, -- two seats: a suspect rides in the front
     { model = 'police4', label = 'Unmarked Cruiser', grade = 2 },
     { model = 'polignus', label = 'Ignus Pursuit', grade = 2 }, -- two seats: a suspect rides in the front
 }

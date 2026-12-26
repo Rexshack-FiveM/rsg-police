@@ -51,6 +51,9 @@ The tablet has a page **Cameras** while rsg-cctv is running. It closes the table
 ## 1.5.0: new patrol cars
 Three cars from the newest game updates: **Buffalo Cruiser** (every rank), **Buffalo STX Pursuit** (from Officer) and **Ignus Pursuit** (Chief only). The Ignus has two seats, so a suspect rides in the front. An officer whose game does not have a car does not see it in the list. The Ignus needs game build 3889, the Buffalos 3751.
 
+## 1.6.0: four more patrol cars
+**Terminus Patrol** and **Outreach Faction** (every rank), **Caracara Pursuit** and **Coquette D10 Pursuit** (from Officer). None of them has a mounted weapon. The Faction and the Coquette have two seats, so a suspect rides in the front. They need game build 3407; an officer whose game does not have a car does not see it in the list. Change the ranks in `Config.Vehicles`. For the separate lights and siren keys, use rsg-sirens 1.0.1.
+
 ## Lights and siren
 With rsg-sirens running: **Q** lights, **,** siren, **.** next tone, hold **E** for the air horn. Without it, the horn key switches lights and siren together.
 
