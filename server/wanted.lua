@@ -111,4 +111,5 @@ exports('CheckPerson', function(ped)
         end
     end
 end)
+exports('IsWantedCitizen', function(cid) return type(cid) == 'string' and P.isWanted(cid) end)
 exports('IsWanted', function(src) return P.isWanted(core:GetCitizenId(tonumber(src))) end)

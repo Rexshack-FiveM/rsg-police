@@ -54,6 +54,9 @@ Three cars from the newest game updates: **Buffalo Cruiser** (every rank), **Buf
 ## 1.6.0: four more patrol cars
 **Terminus Patrol** and **Outreach Faction** (every rank), **Caracara Pursuit** and **Coquette D10 Pursuit** (from Officer). None of them has a mounted weapon. The Faction and the Coquette have two seats, so a suspect rides in the front. They need game build 3407; an officer whose game does not have a car does not see it in the list. Change the ranks in `Config.Vehicles`. For the separate lights and siren keys, use rsg-sirens 1.0.1.
 
+## 1.7.0: number plate recognition
+With rsg-anpr running, the tablet has a page **ANPR**: the watch list of number plates and the cameras along the roads. rsg-anpr also puts a plate reader in patrol cars, and warns officers about cars whose owner is on the wanted list.
+
 ## Lights and siren
 With rsg-sirens running: **Q** lights, **,** siren, **.** next tone, hold **E** for the air horn. Without it, the horn key switches lights and siren together.
 

@@ -207,11 +207,12 @@ function draw() {
   const tabs = [['charge', 'tab_charge'], ['records', 'tab_records'], ['wanted', 'tab_wanted']]
   if (S.data.boss) tabs.push(['staff', 'tab_staff'])
   if (S.cameras) tabs.push(['cameras', 'tab_cameras'])
+  if (S.anpr) tabs.push(['anpr', 'tab_anpr'])
   const [side, view] = { charge: chargePage, records: recordsPage, wanted: wantedPage, staff: staffPage }[S.tab]()
   tablet.replaceChildren(
     h('div', { class: 'head' }, h('div', { class: 'logo' }, icon('shield')), h('h2', {}, t('tab_title')),
       h('div', { class: 'tabs' }, tabs.map(([id, key]) => h('button', { class: S.tab === id ? 'tab on' : 'tab', 'aria-current': S.tab === id ? 'page' : null, onclick: () => {
-        if (id === 'cameras') return post('cameras') // a page of rsg-cctv, the tablet closes
+        if (id === 'cameras' || id === 'anpr') return post(id) // a page of rsg-cctv or rsg-anpr, the tablet closes
         S.tab = id
         S.staff = null
         draw()
@@ -228,7 +229,7 @@ window.addEventListener('message', ({ data }) => {
   if (data.action === 'panel') { drawPanel(data); panel.hidden = false }
   if (data.action === 'closeTablet') tablet.hidden = true
   if (data.action === 'openTablet') {
-    Object.assign(S, { labels: data.labels, data: data.data, cameras: data.cameras === true, tab: 'charge', person: null, info: null, picked: new Set(), people: null, car: undefined, record: null, wanted: null, wantedFor: new Set(), wantedText: '', staff: null, busy: false, nameText: '', plateText: '' })
+    Object.assign(S, { labels: data.labels, data: data.data, cameras: data.cameras === true, anpr: data.anpr === true, tab: 'charge', person: null, info: null, picked: new Set(), people: null, car: undefined, record: null, wanted: null, wantedFor: new Set(), wantedText: '', staff: null, busy: false, nameText: '', plateText: '' })
     draw()
     tablet.hidden = false
     if (data.person && list(data.data.near).some((p) => p.id === data.person)) choosePerson(data.person)

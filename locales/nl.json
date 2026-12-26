@@ -192,5 +192,6 @@
   "target_impound": "Laten wegslepen",
   "impounded": "%s (%s) naar het sleepdepot gestuurd.",
   "err_impound": "Alleen auto's van spelers kunnen worden weggesleept.",
-  "err_no_lot": "Het sleepdepot is nu gesloten."
+  "err_no_lot": "Het sleepdepot is nu gesloten.",
+  "tab_anpr": "ANPR"
 }

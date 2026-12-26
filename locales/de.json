@@ -192,5 +192,6 @@
   "target_impound": "Abschleppen lassen",
   "impounded": "%s (%s) zum Abschlepphof geschickt.",
   "err_impound": "Nur Autos von Spielern können abgeschleppt werden.",
-  "err_no_lot": "Der Abschlepphof ist gerade geschlossen."
+  "err_no_lot": "Der Abschlepphof ist gerade geschlossen.",
+  "tab_anpr": "ANPR"
 }

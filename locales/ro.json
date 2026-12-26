@@ -192,5 +192,6 @@
   "target_impound": "Reține mașina",
   "impounded": "%s (%s) a fost trimisă la parcul de reținere.",
   "err_impound": "Doar mașinile jucătorilor pot fi reținute.",
-  "err_no_lot": "Parcul de reținere este închis acum."
+  "err_no_lot": "Parcul de reținere este închis acum.",
+  "tab_anpr": "ANPR"
 }

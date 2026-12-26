@@ -192,5 +192,6 @@
   "target_impound": "押収する",
   "impounded": "%s（%s）を車両保管所へ送りました。",
   "err_impound": "押収できるのはプレイヤーの車だけです。",
-  "err_no_lot": "車両保管所は現在閉まっています。"
+  "err_no_lot": "車両保管所は現在閉まっています。",
+  "tab_anpr": "ANPR"
 }

@@ -192,5 +192,6 @@
   "target_impound": "Mettre en fourrière",
   "impounded": "%s (%s) envoyée à la fourrière.",
   "err_impound": "Seules les voitures des joueurs vont en fourrière.",
-  "err_no_lot": "La fourrière est fermée pour l'instant."
+  "err_no_lot": "La fourrière est fermée pour l'instant.",
+  "tab_anpr": "ANPR"
 }

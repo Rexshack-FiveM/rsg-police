@@ -192,5 +192,6 @@
   "target_impound": "Odholuj",
   "impounded": "%s (%s) odesłano na parking depozytowy.",
   "err_impound": "Odholować można tylko auta graczy.",
-  "err_no_lot": "Parking depozytowy jest teraz zamknięty."
+  "err_no_lot": "Parking depozytowy jest teraz zamknięty.",
+  "tab_anpr": "ANPR"
 }

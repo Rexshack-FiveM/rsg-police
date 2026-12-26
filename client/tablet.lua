@@ -18,7 +18,7 @@ function P.openTablet(person)
     isOpen = true
     SetNuiFocus(true, true)
     SetNuiFocusKeepInput(true)
-    SendNUIMessage({ action = 'openTablet', labels = LocaleTable(), data = data, person = person, cameras = GetResourceState('rsg-cctv') == 'started' })
+    SendNUIMessage({ action = 'openTablet', labels = LocaleTable(), data = data, person = person, cameras = GetResourceState('rsg-cctv') == 'started', anpr = GetResourceState('rsg-anpr') == 'started' })
     CreateThread(function()
         while isOpen do
             DisableAllControlActions(0)
@@ -30,16 +30,20 @@ function P.openTablet(person)
 end
 
 RegisterNUICallback('close', function(_, cb) close() cb({ ok = true }) end)
--- The camera page lives in rsg-cctv: this one closes and that one opens.
-RegisterNUICallback('cameras', function(_, cb)
-    cb({ ok = true })
-    if not isOpen then return end
-    close()
-    CreateThread(function()
-        Wait(150)
-        pcall(function() exports['rsg-cctv']:Open('police') end)
+-- These pages live in other resources (rsg-cctv, rsg-anpr): this one closes and that one opens.
+local function elsewhere(name, open)
+    RegisterNUICallback(name, function(_, cb)
+        cb({ ok = true })
+        if not isOpen then return end
+        close()
+        CreateThread(function()
+            Wait(150)
+            pcall(open)
+        end)
     end)
-end)
+end
+elsewhere('cameras', function() exports['rsg-cctv']:Open('police') end)
+elsewhere('anpr', function() exports['rsg-anpr']:Open() end)
 -- While a text box has the cursor the game gets no keys.
 RegisterNUICallback('typing', function(data, cb)
     cb({})
