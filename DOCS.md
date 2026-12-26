@@ -49,6 +49,7 @@ Offered to an officer who sits in their own patrol vehicle.
 - **Charge**: people within `ChargeDistance`, the charges, and earlier entries.
 - **Records**: search by name; look up a number plate (cars sold by rsg-dealership).
 - **Wanted**: people the police look for. The full name has to be right, so nobody can look through all characters.
+- **Cameras**: only while rsg-cctv is running; opens its page.
 - **Staff** (from `BossGrade`): hire somebody nearby, change ranks up to your own, dismiss officers of a lower rank who are online, and release prisoners.
 
 ## Reputation
@@ -133,6 +134,9 @@ Fines do not follow the automatic balance of rsg-economy 1.4.0, which can change
 
 ## 1.3.0: impounding
 An officer on duty can send an empty car that belongs to a player to the impound lot of rsg-garages: aim at it with rsg-target and choose **Impound**, or stand next to it and use `/impound`. The owner gets a message and pays to get it back. `Config.ImpoundGrade` is the lowest rank that can do it, `Config.LogImpound` logs it to Discord. Needs rsg-garages 1.0.0 and rsg-dealership 1.12.0.
+
+## 1.4.0: security cameras
+The tablet has a page **Cameras** while rsg-cctv is running. It closes the tablet and opens the camera page: public cameras, evidence, and private cameras with the owner's permission or a warrant (`exports['rsg-cctv']:Open('police')`).
 
 ## Support
 - https://buymeacoffee.com/rexshack

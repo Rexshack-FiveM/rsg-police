@@ -182,6 +182,7 @@
   "err_same_name": "Two people have that name.",
   "wanted_suspect": "Wanted suspect",
   "tab_wanted": "Wanted",
+  "tab_cameras": "Cameras",
   "tab_is_wanted": "wanted",
   "tab_wanted_new": "New entry",
   "tab_full_name": "First and last name",

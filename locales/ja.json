@@ -182,6 +182,7 @@
   "err_same_name": "同じ名前の人が二人います。",
   "wanted_suspect": "手配中の容疑者",
   "tab_wanted": "指名手配",
+  "tab_cameras": "カメラ",
   "tab_is_wanted": "手配中",
   "tab_wanted_new": "新規登録",
   "tab_full_name": "名と姓",

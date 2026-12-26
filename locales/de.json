@@ -182,6 +182,7 @@
   "err_same_name": "Zwei Personen haben diesen Namen.",
   "wanted_suspect": "Gesuchter Verdächtiger",
   "tab_wanted": "Fahndung",
+  "tab_cameras": "Kameras",
   "tab_is_wanted": "gesucht",
   "tab_wanted_new": "Neuer Eintrag",
   "tab_full_name": "Vor- und Nachname",
