@@ -169,6 +169,7 @@
   "tab_vehicle": "Plaque",
   "tab_plate": "Plaque",
   "tab_owner": "Propriétaire : %s",
+  "tab_was": "Ancienne plaque : %s",
   "tab_no_owner": "%s n'est enregistrée au nom de personne.",
   "tab_records_help": "Cherche un nom pour voir les amendes et peines passées.",
   "tab_hire": "Recruter à proximité",

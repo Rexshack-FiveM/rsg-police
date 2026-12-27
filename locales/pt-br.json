@@ -169,6 +169,7 @@
   "tab_vehicle": "Placa",
   "tab_plate": "Placa",
   "tab_owner": "Proprietário: %s",
+  "tab_was": "Placa anterior: %s",
   "tab_no_owner": "%s não está em nome de ninguém.",
   "tab_records_help": "Busque um nome para ver multas e penas anteriores.",
   "tab_hire": "Contratar alguém por perto",

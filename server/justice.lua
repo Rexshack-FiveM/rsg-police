@@ -294,10 +294,15 @@ guarded('plate', function(src, plate)
     plate = type(plate) == 'string' and plate:upper():gsub('^%s+', ''):gsub('%s+$', '') or ''
     if #plate < 2 or #plate > 8 then return fail('err_text') end
     if GetResourceState('rsg-dealership') ~= 'started' then return { ok = true, plate = plate } end
+    -- Also a plate the car had before, and one typed without its spaces (rsg-dealership 1.15.0).
+    local found, now = pcall(function() return exports['rsg-dealership']:FindPlate(plate) end)
+    local asked = plate
+    if found and type(now) == 'string' then plate = now end
     local row = MySQL.single.await('SELECT v.plate, v.model, v.status, c.data FROM rsg_dealership_vehicles v LEFT JOIN rsg_characters c ON c.citizenid = v.citizenid WHERE v.plate = ?', { plate })
     if not row then return { ok = true, plate = plate } end
     local ci = decode(row.data).charinfo or {}
-    return { ok = true, plate = plate, car = { model = row.model, owner = ('%s %s'):format(ci.firstname or '-', ci.lastname or '') } }
+    local was = asked:gsub(' ', '') ~= plate:gsub(' ', '') and asked or nil
+    return { ok = true, plate = plate, was = was, car = { model = row.model, owner = ('%s %s'):format(ci.firstname or '-', ci.lastname or '') } }
 end)
 
 ---------------------------------------------------------------- staff and prisoners (for the boss)

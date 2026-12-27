@@ -169,6 +169,7 @@
   "tab_vehicle": "Număr de înmatriculare",
   "tab_plate": "Număr",
   "tab_owner": "Proprietar: %s",
+  "tab_was": "Număr anterior: %s",
   "tab_no_owner": "%s nu este înregistrat pe numele nimănui.",
   "tab_records_help": "Caută un nume ca să vezi amenzile și pedepsele anterioare.",
   "tab_hire": "Angajează pe cineva din apropiere",

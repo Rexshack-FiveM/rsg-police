@@ -169,6 +169,7 @@
   "tab_vehicle": "Number plate",
   "tab_plate": "Plate",
   "tab_owner": "Owner: %s",
+  "tab_was": "Former plate: %s",
   "tab_no_owner": "%s is not registered to anybody.",
   "tab_records_help": "Search for a name to see earlier fines and prison sentences.",
   "tab_hire": "Hire somebody nearby",

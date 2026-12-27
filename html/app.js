@@ -141,7 +141,7 @@ function recordsPage() {
   side.push(h('h3', {}, t('tab_vehicle')),
     searchBox(t('tab_plate'), 'plateText', 8, async (plate) => { const r = await ask('plate', { plate }); if (r) { S.car = r; draw() } }))
   if (S.car) side.push(S.car.car
-    ? h('div', { class: 'rec' }, h('div', {}, S.car.plate), h('div', { class: 'bottom' }, S.car.car.model), h('div', { class: 'bottom' }, t('tab_owner', S.car.car.owner)))
+    ? h('div', { class: 'rec' }, h('div', {}, S.car.plate), h('div', { class: 'bottom' }, S.car.car.model), h('div', { class: 'bottom' }, t('tab_owner', S.car.car.owner)), S.car.was ? h('div', { class: 'bottom' }, t('tab_was', S.car.was)) : null)
     : h('p', { class: 'empty' }, t('tab_no_owner', S.car.plate)))
   return [side, S.record ? [h('h3', {}, S.record.name), records(S.record.records)] : [h('p', { class: 'empty' }, t('tab_records_help'))]]
 }

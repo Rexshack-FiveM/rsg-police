@@ -169,6 +169,7 @@
   "tab_vehicle": "ナンバープレート",
   "tab_plate": "ナンバー",
   "tab_owner": "所有者：%s",
+  "tab_was": "以前のナンバー：%s",
   "tab_no_owner": "%sの登録はありません。",
   "tab_records_help": "名前を検索すると、過去の罰金と服役が見られます。",
   "tab_hire": "近くの人を採用",

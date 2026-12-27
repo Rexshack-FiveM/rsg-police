@@ -169,6 +169,7 @@
   "tab_vehicle": "Matrícula",
   "tab_plate": "Matrícula",
   "tab_owner": "Titular: %s",
+  "tab_was": "Matrícula anterior: %s",
   "tab_no_owner": "%s no está a nombre de nadie.",
   "tab_records_help": "Busca un nombre para ver multas y condenas anteriores.",
   "tab_hire": "Contratar a alguien cerca",

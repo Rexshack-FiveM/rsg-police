@@ -169,6 +169,7 @@
   "tab_vehicle": "Tablica rejestracyjna",
   "tab_plate": "Numer",
   "tab_owner": "Właściciel: %s",
+  "tab_was": "Poprzednia rejestracja: %s",
   "tab_no_owner": "%s nie jest na nikogo zarejestrowany.",
   "tab_records_help": "Wyszukaj nazwisko, aby zobaczyć wcześniejsze grzywny i wyroki.",
   "tab_hire": "Przyjmij osobę w pobliżu",

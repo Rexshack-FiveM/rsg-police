@@ -148,6 +148,9 @@ Three cars from the newest game updates: **Buffalo Cruiser** (every rank), **Buf
 ## 1.7.0: number plate recognition
 With rsg-anpr running, the tablet has a page **ANPR**: the watch list of number plates and the cameras along the roads. rsg-anpr also puts a plate reader in patrol cars, and warns officers about cars whose owner is on the wanted list. New server export `IsWantedCitizen(citizenid)`.
 
+## 1.8.1: custom number plates
+The number plate search of the tablet also finds a car by the plate it had before (for 30 days, `Config.Plates.KeepDays` in rsg-dealership 1.15.0), and shows both. Spaces in a plate no longer matter.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

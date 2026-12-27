@@ -169,6 +169,7 @@
   "tab_vehicle": "Kennzeichen",
   "tab_plate": "Kennzeichen",
   "tab_owner": "Halter: %s",
+  "tab_was": "Früheres Kennzeichen: %s",
   "tab_no_owner": "%s ist auf niemanden zugelassen.",
   "tab_records_help": "Suche nach einem Namen, um frühere Bußgelder und Haftstrafen zu sehen.",
   "tab_hire": "Jemanden in der Nähe einstellen",

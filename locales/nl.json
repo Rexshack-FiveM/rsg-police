@@ -169,6 +169,7 @@
   "tab_vehicle": "Kenteken",
   "tab_plate": "Kenteken",
   "tab_owner": "Eigenaar: %s",
+  "tab_was": "Vorig kenteken: %s",
   "tab_no_owner": "%s staat op niemands naam.",
   "tab_records_help": "Zoek op naam om eerdere boetes en celstraffen te zien.",
   "tab_hire": "Iemand in de buurt aannemen",
