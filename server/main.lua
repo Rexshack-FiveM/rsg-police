@@ -55,11 +55,13 @@ function P.boss(src)
     return ok and grade >= Config.BossGrade, grade
 end
 
-function P.stationAt(src)
+-- The station whose duty point the player is at. garage: the vehicle point outside counts as well.
+function P.stationAt(src, garage)
     local pos = P.pos(src)
     if not pos or GetPlayerRoutingBucket(src) ~= 0 then return end
     for i, s in ipairs(Config.Stations) do
         if #(pos - s.door) <= Config.CounterDistance + 3.0 then return i end
+        if garage and s.garage and #(pos - s.garage) <= Config.CounterDistance + 3.0 then return i end
     end
 end
 
@@ -219,7 +221,7 @@ end)
 
 guarded('vehicle', function(src, index)
     if not P.available(src) then return fail('err_not_on_duty') end
-    local station = P.stationAt(src)
+    local station = P.stationAt(src, true)
     if not station then return fail('err_station') end
     local err = giveVehicle(src, duty[src], station, index)
     if err then return fail(err) end

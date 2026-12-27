@@ -1,10 +1,11 @@
 -- Stations. door: where officers go on and off duty. booking: where suspects and evidence are handed over, and where players are jailed.
+-- garage: the marked place outside where officers on duty choose a vehicle; keep it a few metres away from every bay.
 -- bays: where patrol vehicles appear (x, y, z, heading); a bay with a vehicle on it is skipped. Check all of them in game.
 Config.Stations = {
-    { name = 'Mission Row', door = vector3(440.09, -974.92, 30.69),
+    { name = 'Mission Row', door = vector3(440.09, -974.92, 30.69), garage = vector3(448.16, -1021.90, 28.50),
         booking = { vector3(460.97, -989.18, 24.92), vector3(436.68, -1007.42, 27.32) },
         bays = { vector4(448.16, -1017.41, 28.56, 90.7), vector4(471.13, -1024.05, 28.17, 274.5), vector4(438.40, -1018.30, 27.70, 90.0) } },
-    { name = 'Paleto Bay', door = vector3(-449.81, 6012.91, 31.82),
+    { name = 'Paleto Bay', door = vector3(-449.81, 6012.91, 31.82), garage = vector3(-455.40, 5997.50, 31.34),
         booking = { vector3(-436.14, 5982.63, 31.34) },
         bays = { vector4(-455.39, 6002.02, 31.34, 87.9) } },
 }

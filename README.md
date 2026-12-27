@@ -6,7 +6,7 @@ A police job. Officers go on duty at a station, take a patrol vehicle, cuff and 
 
 ## For officers
 1. Go to the police station in **Mission Row** or **Paleto Bay** and choose **Go on duty**. Police has to be your working job (`/jobs`).
-2. Take a **vehicle** at the same place. A higher rank can choose from more vehicles.
+2. Take a **vehicle** at the car marker outside the station (on the map while on duty), or at the duty point. Hold Left Alt, aim at the marker, click and choose. A higher rank can choose from more vehicles. Going off duty puts the vehicle away.
 3. **Callouts** come while you sit in your patrol vehicle. Press **G** to accept, and follow the route.
 4. Suspects run, fight or give up. Aim at them, use the stun gun or wear them out. When they give up, put them in cuffs with **E**, lead them to your vehicle and bring them to a station.
 5. **Players**: aim at them with rsg-target (Left Alt) to cuff, lead, put in a vehicle or charge.

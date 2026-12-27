@@ -6,7 +6,7 @@ P = {
     status = nil,  -- { text key, rows } for the panel, set by client/callouts.lua
     jail = nil,    -- GetGameTimer() at the end of the sentence, or nil
 }
-local blips, backups, zones = {}, {}, {}
+local blips, backups, zones, garageBlips = {}, {}, {}, {}
 local panelOn = false
 
 AddEventHandler('rsg-core:client:dataChanged', function(data) P.player = data end)
@@ -116,10 +116,22 @@ local function wanted(off) -- the game's own police leave officers alone
     SetPoliceIgnorePlayer(PlayerId(), off)
 end
 
+-- The vehicle points are only on the map while on duty.
+local function markGarages(on)
+    for i, b in pairs(garageBlips) do P.unblip(b) garageBlips[i] = nil end
+    if not on or not Config.Garage then return end
+    for i, s in ipairs(Config.Stations) do
+        if s.garage then
+            garageBlips[i] = P.blip(s.garage, Config.Garage.sprite, Config.Garage.colour, 'blip_garage', Config.Garage.scale)
+            SetBlipAsShortRange(garageBlips[i], true)
+        end
+    end
+end
+
 RegisterNetEvent('rsg-police:client:duty', function(new)
     local was = P.state ~= nil
     P.state = new
-    if (new ~= nil) ~= was then wanted(new ~= nil) end
+    if (new ~= nil) ~= was then wanted(new ~= nil) markGarages(new ~= nil) end
     if not new then
         local veh = P.entity(P.veh)
         P.veh = nil
@@ -207,9 +219,14 @@ local function registerTarget()
             { name = 'police_hire', label = L('target_hire'), icon = 'fa-solid fa-briefcase', distance = dist, canInteract = function() return Config.OpenHiring and not hired() end, onSelect = hire },
             { name = 'police_start', label = L('target_start'), icon = 'fa-solid fa-shield-halved', distance = dist, canInteract = function() return hired() and not P.state end, onSelect = startDuty },
         }
+        local cars = {}
         for n, v in ipairs(Config.Vehicles) do
-            options[#options + 1] = { name = 'police_vehicle' .. n, label = L('target_vehicle', v.label), icon = 'fa-solid fa-car', distance = dist,
+            cars[n] = { name = 'police_vehicle' .. n, label = L('target_vehicle', v.label), icon = 'fa-solid fa-car', distance = dist,
                 canInteract = function() return P.state ~= nil and mayTake(v) end, onSelect = function() getVehicle(n) end }
+            options[#options + 1] = cars[n]
+        end
+        if s.garage then
+            zones[#zones + 1] = exports['rsg-target']:addSphereZone({ coords = s.garage, radius = 2.0, name = 'rsg-police:garage' .. i, options = cars })
         end
         options[#options + 1] = { name = 'police_stop', label = L('target_stop'), icon = 'fa-solid fa-flag-checkered', distance = dist, canInteract = function() return P.state ~= nil end, onSelect = endDuty }
         zones[#zones + 1] = exports['rsg-target']:addSphereZone({ coords = s.door, radius = 1.5, name = 'rsg-police:door' .. i, options = options })
@@ -252,6 +269,40 @@ CreateThread(function()
                             CreateThread(P.state and endDuty or hired() and startDuty or hire)
                         elseif P.state and IsControlJustPressed(0, 47) then -- G
                             CreateThread(nextVehicle)
+                        end
+                    end
+                end
+            end
+        end
+        Wait(wait)
+    end
+end)
+
+-- The vehicle point outside: a marker on the ground with a hint, for officers on duty.
+CreateThread(function()
+    local floor = {}
+    while true do
+        local wait, ped = 1000, PlayerPedId()
+        if P.state and not IsEntityDead(ped) and not IsPedInAnyVehicle(ped, false) then
+            local pos = GetEntityCoords(ped)
+            for i, s in ipairs(Config.Stations) do
+                local g = s.garage
+                local gap = g and #(pos - g) or 1000.0
+                if gap < (Config.Garage and Config.Garage.draw or 30.0) then
+                    wait = 0
+                    if not floor[i] then
+                        local found, z = GetGroundZFor_3dCoord(g.x, g.y, g.z + 1.5, false)
+                        if found and math.abs(z - g.z) < 2.5 then floor[i] = z end
+                    end
+                    local z = floor[i] or g.z - 0.9
+                    DrawMarker(1, g.x, g.y, z, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.6, 1.6, 0.5, 96, 165, 250, 150, false, false, 2, false, nil, nil, false)
+                    DrawMarker(36, g.x, g.y, z + 1.3, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.9, 0.9, 0.9, 96, 165, 250, 220, false, true, 2, false, nil, nil, false)
+                    if gap < Config.CounterDistance and not IsNuiFocused() then
+                        if P.useTarget() then
+                            P.help('prompt_garage')
+                        else
+                            P.help('prompt_garage_key')
+                            if IsControlJustPressed(0, 47) then CreateThread(nextVehicle) end -- G
                         end
                     end
                 end

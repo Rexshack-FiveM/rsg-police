@@ -10,6 +10,7 @@ Config.CounterDistance = 3.0 -- metres from the duty point in a station (shared/
 Config.UseTarget = true      -- rsg-target; without it a marker and the E key are used at the station, and the commands below for players
 Config.Command = 'policeduty' -- goes on duty at a station, off duty anywhere (false for none)
 Config.Blip = { sprite = 60, colour = 29, scale = 0.8 } -- station blips (false for none)
+Config.Garage = { sprite = 225, colour = 29, scale = 0.7, draw = 30.0 } -- vehicle point outside: map icon while on duty, and metres from which the marker shows
 Config.StartCooldown = 30    -- seconds between going on duty twice
 
 -- Patrol vehicles. grade: lowest grade that may take it. plate: up to 4 letters, a number is added.

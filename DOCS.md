@@ -10,6 +10,7 @@ rsg-core (job `police`; 2.15.1 for the Discord channel) and oxmysql. Optional: r
 
 ## Duty
 - On duty at a station, off duty anywhere. Going down does not end a shift; switching jobs, prison and leaving do.
+- Vehicles are chosen at the duty point or at the station's `garage` point outside, which has a ground marker, a hint and a map icon while on duty (`Config.Garage`). Without rsg-target, G takes the next vehicle there.
 - One vehicle per officer. Taking another one removes the first, unless somebody sits in it.
 - While on duty the game's own police ignore the officer (`NoWantedLevel`).
 - The other RSG resources look at the working job, not at duty: crime alerts, the armory and blocked crimes are the same on and off duty.
@@ -115,7 +116,7 @@ Channel `police` (`set rsg_webhook_police`).
 
 ## Check in game
 None of this has been seen in the game yet.
-- Stations: duty points, vehicle bays (the third one in Mission Row is an estimate) and booking points.
+- Stations: duty points, vehicle points outside (`garage`, both are estimates), vehicle bays (the third one in Mission Row is an estimate) and booking points.
 - Prison: places in the yard, the radius and the release point.
 - Cuffs: animations, how the led person walks along, and which seat is used.
 - Callouts: how hard the chase and the fights are, and whether suspects stand well at the places.
