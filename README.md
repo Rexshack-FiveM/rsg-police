@@ -63,6 +63,9 @@ With rsg-sirens running: **Q** lights, **,** siren, **.** next tone, hold **E** 
 ## 1.8.1: custom number plates
 The number plate search of the tablet also finds a car by the plate it had before (for 30 days, `Config.Plates.KeepDays` in rsg-dealership 1.15.0), and shows both. Spaces in a plate no longer matter.
 
+## 1.8.2: object gizmo
+The accept key does nothing while the player places a prop with rsg-gizmo, which uses the same key.
+
 ## Support
 - https://buymeacoffee.com/rexshack
 - https://rexshack.tebex.store

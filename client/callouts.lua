@@ -483,7 +483,7 @@ RegisterNetEvent('rsg-police:client:callout', function(new)
 end)
 
 RegisterCommand(C.acceptCommand, function()
-    if not P.state or not offer or IsNuiFocused() or IsEntityDead(PlayerPedId()) then return end
+    if not P.state or not offer or IsNuiFocused() or IsEntityDead(PlayerPedId()) or LocalPlayer.state.gizmoActive then return end
     P.request('accept')
 end, false)
 RegisterKeyMapping(C.acceptCommand, L('key_accept'), 'keyboard', C.acceptKey)
